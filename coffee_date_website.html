@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Date ☕</title>
+
+<style>
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
+background:linear-gradient(135deg,#f6d365,#fda085);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+max-width:360px;
+width:90%;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:26px;
+margin-bottom:25px;
+}
+
+button{
+padding:14px 26px;
+font-size:18px;
+border:none;
+border-radius:14px;
+margin:10px;
+transition:0.3s;
+cursor:pointer;
+}
+
+#yesBtn{
+background:#4CAF50;
+color:white;
+font-size:20px;
+}
+
+#noBtn{
+background:#e74c3c;
+color:white;
+}
+
+#celebration{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+color:white;
+z-index:5;
+}
+
+#celebration h2{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Will you go for a coffee with me? ☕</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+</div>
+
+<div id="celebration">
+<h2>🎉 Celebration Time! ☕❤️</h2>
+<p style="font-size:34px;font-weight:bold;margin-top:10px;">NAKTUK ZANAH AW</p>
+<p>Our coffee date adventure begins! ☕😊</p>
+</div>
+
+<script>
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const celebration=document.getElementById("celebration");
+
+let yesSize=20;
+
+const noMessages=[
+"Are you sure?",
+"Really sure?",
+"Think again 😅",
+"Coffee is nice though ☕",
+"Last chance...",
+"Still no? 😢",
+"Are you absolutely sure?",
+"You might regret this 👀",
+"Come on, just coffee!",
+"Please? ☕",
+"Okay but coffee is great though",
+"This button will never end 😆"
+];
+
+let index=0;
+
+function handleNo(){
+index=(index+1)%noMessages.length;
+noBtn.innerText=noMessages[index];
+
+yesSize+=10;
+yesBtn.style.fontSize=yesSize+"px";
+}
+
+noBtn.addEventListener("click",handleNo);
+noBtn.addEventListener("touchstart",handleNo);
+
+
+yesBtn.addEventListener("click",()=>{
+celebration.style.display="flex";
+createConfetti();
+});
+
+function createConfetti(){
+for(let i=0;i<120;i++){
+const conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>conf.remove(),5000);
+}
+}
+
+</script>
+
+</body>
+</html>
